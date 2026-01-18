@@ -12,15 +12,16 @@ export interface PokemonAttacks {
 export interface PokemonEvolution {
     id: string;
     number: string;
+    name: string;
     image: string;
-    type: string;
+    types?: string[];
 }
 
 export interface Pokemon {
     id: string;
     number: string;
     name: string;
-    image: string;
+    image: string[];
     types: string[];
     attacks?: PokemonAttacks;
     evolutions?: PokemonEvolution[];
