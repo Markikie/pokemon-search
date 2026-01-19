@@ -1,19 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useCallback, useMemo } from "react";
 
-export function useDebounce<T>(value: T, delay: number = 500): T {
-    const [debouncedValue, setDebouncedValue] = useState<T>(value);
-
-    useEffect(() => {
-        const handler = setTimeout(() => {
-            setDebouncedValue(value);
-        }, delay);
-
-        return () => {
-            clearTimeout(handler);
-        };
-    }, [value, delay]);
-
-    return debouncedValue;
+export function usePokemonSearch() {
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    
+    const searchQuery = searchParams.get("name") || "";
+    
+    const updateSearch = useCallback(
+        (name: string) => {
+            const params = new URLSearchParams(searchParams.toString());
+            if (name.trim()) {
+                params.set("name", name.trim());
+            } else {
+                params.delete("name");
+            }
+            router.push(`${pathname}?${params.toString()}`);
+        },
+        [router, pathname, searchParams]
+    );
+    
+    return {
+        searchQuery,
+        updateSearch,
+    };
 }

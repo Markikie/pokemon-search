@@ -7,6 +7,7 @@ export const GET_POKEMON_BY_NAME = gql`
             number
             name
             image
+            types
             attacks {
                 fast {
                     name
@@ -26,5 +27,6 @@ export const GET_POKEMON_BY_NAME = gql`
                 image
                 types
             }
+        }
     }
 `;
