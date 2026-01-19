@@ -15,7 +15,7 @@ function makeClient() {
                         pokemon: {
                             // Cache โดยใช้ name เป็น key
                             keyArgs: ["name"],
-                            merge(existing, incoming) {
+                            merge(_existing, incoming) {
                                 return incoming;
                             },
                         },
@@ -24,7 +24,7 @@ function makeClient() {
                 Pokemon: {
                     fields: {
                         evolutions: {
-                            merge(existing = [], incoming) {
+                            merge(_existing = [], incoming) {
                                 return incoming;
                             },
                         },
