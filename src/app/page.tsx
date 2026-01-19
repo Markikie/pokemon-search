@@ -18,7 +18,15 @@ export default function Home() {
 
                 {/* Search Input */}
                 <div className="mb-8">
-                    <SearchInput />
+                    <Suspense
+                        fallback={
+                            <div className="w-full max-w-2xl mx-auto">
+                                <div className="w-full px-4 py-3 pr-12 text-lg border-2 border-gray-300 rounded-lg dark:bg-gray-800 dark:border-gray-600 animate-pulse bg-gray-200"></div>
+                            </div>
+                        }
+                    >
+                        <SearchInput />
+                    </Suspense>
                 </div>
 
                 {/* Results */}
